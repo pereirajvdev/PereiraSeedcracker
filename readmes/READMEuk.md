@@ -1,4 +1,4 @@
-# SeedCrackerX [![Github All Releases](https://img.shields.io/github/downloads/19MisterX98/SeedCrackerX/total.svg)]
+# PereiraSeedcracker [![Github All Releases](https://img.shields.io/github/downloads/pereirajvjvdev/PereiraSeedcracker/total.svg)]
 
 ## Мої активності:
 
@@ -9,7 +9,7 @@
 
 Завантажте та встановіть [fabric](https://fabricmc.net/use/)
  
-Завантажте найновіший [реліз або пре-реліз](https://github.com/19MisterX98/SeedCrackerX/releases) SeedCrackerX
+Завантажте найновіший [реліз або пре-реліз](https://github.com/pereirajvjvdev/PereiraSeedcracker/releases) PereiraSeedcracker
   
 перемістіть .jar файли в вашу папку з модами, або у папку %appdata%/.minecraft/mods/ для офіційного лаунчера або в вашу папку MultiMC.
   
@@ -158,7 +158,7 @@ Dyiing
 
 - Додайте клас, який реалізує інтерфейс api
 
-      package misterx.myMod.seedManagemnet.SeedCrackerEP
+      package example.seedcracker.SeedCrackerEP
       
       import kaptainwutax.seedcrackerX.api.SeedCrackerAPI;
     
@@ -176,8 +176,8 @@ Dyiing
         "main": [...],
         "client": [...],
         "server": [...],
-        "seedcrackerx": [
-          "misterx.myMod.seedManagemnet.SeedCrackerEP"
+        "pereiraseedcracker": [
+          "example.seedcracker.SeedCrackerEP"
         ]
       },
 

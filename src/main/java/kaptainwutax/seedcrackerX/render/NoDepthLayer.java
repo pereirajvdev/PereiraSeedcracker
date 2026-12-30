@@ -17,20 +17,20 @@ public final class NoDepthLayer {
 
     private static final RenderPipeline LINES_NO_DEPTH_PIPELINE = RenderPipelines.register(
         RenderPipeline.builder(RenderPipelines.LINES_SNIPPET)
-            .withLocation(Identifier.fromNamespaceAndPath("seedcrackerx", "pipeline/lines_no_depth"))
+            .withLocation(Identifier.fromNamespaceAndPath("pereiraseedcracker", "pipeline/lines_no_depth"))
             .withColorTargetState(ColorTargetState.DEFAULT)
             .withDepthStencilState(new DepthStencilState(CompareOp.ALWAYS_PASS, true))
             .build()
     );
 
     private static final OitPipelineSet LINES_NO_DEPTH_OIT_PIPELINE = OitPipelineSet.builder(
-                    "seedcrackerx_no_depth",
+                    "pereiraseedcracker_no_depth",
                     RenderPipeline.builder(RenderPipelines.OIT_LINES_SNIPPET)
             )
             .withoutDepthTest()
             .build();
 
-    public static final RenderType LINES_NO_DEPTH_LAYER = RenderType.create("seedcrackerx_no_depth",
+    public static final RenderType LINES_NO_DEPTH_LAYER = RenderType.create("pereiraseedcracker_no_depth",
         RenderSetup.builder(LINES_NO_DEPTH_PIPELINE)
             .setOitPipelines(LINES_NO_DEPTH_OIT_PIPELINE)
             .setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING)

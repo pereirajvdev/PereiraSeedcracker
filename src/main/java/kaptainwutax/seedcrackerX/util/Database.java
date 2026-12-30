@@ -27,7 +27,7 @@ public class Database {
     private static final String DATABASE_URL = "https://docs.google.com/spreadsheets/d/1tuQiE-0leW88em9OHbZnH-RFNhVqgoHhIt9WQbeqqWw/export?format=csv&gid=0"; // script link is not updated, this works fine
     private static final HttpClient HTTP_CLIENT = HttpClient.newBuilder().followRedirects(HttpClient.Redirect.NORMAL).build();
     private static final Duration TIMEOUT = Duration.ofSeconds(10);
-    private static final String SEEDCRACKERX_USER_AGENT = "SeedcrackerX mod";
+    private static final String PEREIRASEEDCRACKER_USER_AGENT = "PereiraSeedcracker mod";
 
     private static final Map<String, Long> connectionToSeed = new HashMap<>();
     private static final Map<Long, Long> hashedSeedToSeed = new HashMap<>();
@@ -35,7 +35,7 @@ public class Database {
     public static Component joinFakeServerForAuth() {
         try {
             Minecraft client = Minecraft.getInstance();
-            client.services().sessionService().joinServer(client.getUser().getProfileId(), client.getUser().getAccessToken(), "seedcrackerx");
+            client.services().sessionService().joinServer(client.getUser().getProfileId(), client.getUser().getAccessToken(), "pereiraseedcracker");
         }
         catch (AuthenticationUnavailableException authenticationUnavailableException) {
             return Component.translatable("disconnect.loginFailedInfo", Component.translatable("disconnect.loginFailedInfo.serversUnavailable"));
@@ -70,7 +70,7 @@ public class Database {
         HttpRequest request = HttpRequest.newBuilder(URI.create(DATABASE_POST_URL))
             .timeout(TIMEOUT)
             .POST(HttpRequest.BodyPublishers.ofString(HttpDiscoveryService.buildQuery(data)))
-            .setHeader("User-Agent", SEEDCRACKERX_USER_AGENT)
+            .setHeader("User-Agent", PEREIRASEEDCRACKER_USER_AGENT)
             .header("Content-Type", "application/x-www-form-urlencoded")
             .build();
 
@@ -90,7 +90,7 @@ public class Database {
         HttpRequest request = HttpRequest.newBuilder(URI.create(DATABASE_URL))
             .timeout(TIMEOUT)
             .GET()
-            .setHeader("User-Agent", SEEDCRACKERX_USER_AGENT)
+            .setHeader("User-Agent", PEREIRASEEDCRACKER_USER_AGENT)
             .build();
         HTTP_CLIENT.sendAsync(request, HttpResponse.BodyHandlers.ofString())
             .thenApply(HttpResponse::body)

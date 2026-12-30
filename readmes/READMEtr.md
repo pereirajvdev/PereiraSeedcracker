@@ -1,4 +1,4 @@
-# SeedCrackerX [![Tüm Github Sürümleri](https://img.shields.io/github/downloads/19MisterX98/SeedCrackerX/total.svg)]
+# PereiraSeedcracker [![Tüm Github Sürümleri](https://img.shields.io/github/downloads/pereirajvjvdev/PereiraSeedcracker/total.svg)]
 
 ## Readme dili
 
@@ -15,7 +15,7 @@
 
 [Fabric mod yükleyicisi](https://fabricmc.net/use/)'ni indirip kurun
  
-SeedCrackerX'in son [sürümünü yada ön-sürümünü](https://github.com/19MisterX98/SeedCrackerX/releases) indirin 
+PereiraSeedcracker'in son [sürümünü yada ön-sürümünü](https://github.com/pereirajvjvdev/PereiraSeedcracker/releases) indirin 
   
 .jar dosyalarını mod klasörünüze koyun, Vanilla Başlatıcı'sı için %appdata%/.minecraft/mods/ klasörü yada kendi MultiMC profilinizin konumu.
   
@@ -166,7 +166,7 @@ Proje Sahibinin:
 
 - API interface'ini implement'leyen bir class oluşturun
 
-      package misterx.myMod.seedManagemnet.SeedCrackerEP
+      package example.seedcracker.SeedCrackerEP
       
       import kaptainwutax.seedcrackerX.api.SeedCrackerAPI;
     
@@ -184,8 +184,8 @@ Proje Sahibinin:
         "main": [...],
         "client": [...],
         "server": [...],
-        "seedcrackerx": [
-          "misterx.myMod.seedManagemnet.SeedCrackerEP"
+        "pereiraseedcracker": [
+          "example.seedcracker.SeedCrackerEP"
         ]
       },
 

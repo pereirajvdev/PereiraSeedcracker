@@ -1,6 +1,6 @@
-## Only this github project and the curseforge page 'SeedCracker_X' are official, all other sources should be treated as potential MALWARE
+## Official source for this modified version: https://github.com/pereirajvjvdev/PereiraSeedcracker. The original CurseForge listing is maintained separately.
 
-# SeedCrackerX [![Github All Releases](https://img.shields.io/github/downloads/19MisterX98/SeedCrackerX/total.svg)]
+# PereiraSeedcracker [![Github All Releases](https://img.shields.io/github/downloads/pereirajvjvdev/PereiraSeedcracker/total.svg)]
 
 ## Readme Language
 
@@ -16,7 +16,7 @@
 
 # Version Tab
 
-| Minecraft Version | SeedCrackerX version                                                                                       | Dependencies                                                                                                                                                                                   |
+| Minecraft Version | PereiraSeedcracker version                                                                                       | Dependencies                                                                                                                                                                                   |
 |-------------------|------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | 26.3              | [2.16.2](https://github.com/19MisterX98/SeedcrackerX/releases/download/prerelease/seedcrackerX-2.16.2.jar) | [Fabric mod loader 0.14.0+](https://fabricmc.net/use/)                                                                                                                                         |
 | 26.2              | [2.16.1](https://github.com/19MisterX98/SeedcrackerX/releases/download/2.16.1/seedcrackerX-2.16.1.jar)     | [Fabric mod loader 0.14.0+](https://fabricmc.net/use/)                                                                                                                                         |
@@ -46,7 +46,7 @@ I now also [publish on CurseForge](https://www.curseforge.com/minecraft/mc-mods/
 
 Download and install the [fabric mod loader](https://fabricmc.net/use/)
  
-Download the latest [release or pre-release](https://github.com/19MisterX98/SeedCrackerX/releases) of SeedCrackerX
+Download the latest [release or pre-release](https://github.com/pereirajvjvdev/PereiraSeedcracker/releases) of PereiraSeedcracker
   
 put the .jar file in your mod directory, either %appdata%/.minecraft/mods/ folder for the vanilla launcher or your own instance folder.
   
@@ -120,7 +120,7 @@ After reducing your structure seeds, the mod will brute force your world seed vi
 
 ### The Nether
 
-Fungus cracking don't work anymore, so there are no way to find nether seed using SeedcrackerX, however you can try to crack it yourself by using [Nether_Bedrock_Cracker](https://github.com/19MisterX98/Nether_Bedrock_Cracker)
+Fungus cracking don't work anymore, so there are no way to find nether seed using PereiraSeedcracker, however you can try to crack it yourself by using [Nether_Bedrock_Cracker](https://github.com/19MisterX98/Nether_Bedrock_Cracker)
     
 ### The End
 
@@ -213,7 +213,7 @@ Mine:
 
 - Add a class that implements the api interface
 
-      package misterx.myMod.seedManagemnet.SeedCrackerEP
+      package example.seedcracker.SeedCrackerEP
       
       import kaptainwutax.seedcrackerX.api.SeedCrackerAPI;
     
@@ -231,8 +231,8 @@ Mine:
         "main": [...],
         "client": [...],
         "server": [...],
-        "seedcrackerx": [
-          "misterx.myMod.seedManagemnet.SeedCrackerEP"
+        "pereiraseedcracker": [
+          "example.seedcracker.SeedCrackerEP"
         ]
       },
 
@@ -245,3 +245,5 @@ Mine:
 [Nekzuris](https://github.com/Nekzuris) and [ItzSkyReed](https://github.com/ItzSkyReed)  - README
 
 [19MisterX98](https://www.youtube.com/channel/UCby9ZxEjJCqmccQGF3GSYlA) - Author of SeedCrackerX
+
+[pereirajvjvdev](https://github.com/pereirajvjvdev) - Maintainer of this modified version

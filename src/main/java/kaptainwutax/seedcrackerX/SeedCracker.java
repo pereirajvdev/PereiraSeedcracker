@@ -29,7 +29,7 @@ public class SeedCracker implements ModInitializer {
         INSTANCE = this;
         Config.load();
         Features.init(Config.get().getVersion());
-        FabricLoader.getInstance().getEntrypointContainers("seedcrackerx", SeedCrackerAPI.class).forEach(entrypoint ->
+        FabricLoader.getInstance().getEntrypointContainers("pereiraseedcracker", SeedCrackerAPI.class).forEach(entrypoint ->
                 entrypoints.add(entrypoint.getEntrypoint()));
 
         FinderQueue.registerEvents();

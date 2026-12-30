@@ -1,19 +1,20 @@
 {
   "schemaVersion": 1,
-  "id": "seedcrackerx",
+  "id": "pereiraseedcracker",
   "version": "${version}",
-  "name": "SeedCrackerX",
+  "name": "PereiraSeedcracker",
   "description": "Used for finding the seed of multiplayer or singleplayer worlds.",
   "authors": [
+    "pereirajvjvdev",
     "KaptainWutax",
     "19MisterX98"
   ],
   "contact": {
-    "issues": "https://github.com/19MisterX98/SeedcrackerX/issues",
-    "sources": "https://github.com/19MisterX98/seedcrackerX/"
+    "issues": "https://github.com/pereirajvjvdev/PereiraSeedcracker/issues",
+    "sources": "https://github.com/pereirajvjvdev/PereiraSeedcracker/"
   },
   "license": "MIT",
-  "icon": "assets/seedcrackerx/icon.png",
+  "icon": "assets/pereiraseedcracker/icon.png",
   "environment": "client",
   "entrypoints": {
     "main": [
@@ -25,7 +26,7 @@
   "mixins": [
     "seedcracker.mixins.json"
   ],
-  "accessWidener": "seedcrackerx.aw",
+  "accessWidener": "pereiraseedcracker.aw",
   "depends": {
     "fabricloader": ">=${loader_version}",
     "minecraft": ">=26.3 <26.4",

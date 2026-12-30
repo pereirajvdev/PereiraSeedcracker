@@ -1,4 +1,4 @@
-# SeedCrackerX [![Github All Releases](https://img.shields.io/github/downloads/19MisterX98/SeedCrackerX/total.svg)]
+# PereiraSeedcracker [![Github All Releases](https://img.shields.io/github/downloads/pereirajvjvdev/PereiraSeedcracker/total.svg)]
 
 ## Моя активность:
 
@@ -7,7 +7,7 @@
 
 # Version Tab
 
-| Версия Minecraft | Версия SeedCrackerX                                                                                        | Необходимые дополнения                                                                                                                                                                         |
+| Версия Minecraft | Версия PereiraSeedcracker                                                                                        | Необходимые дополнения                                                                                                                                                                         |
 |------------------|------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | 26.3             | [2.16.2](https://github.com/19MisterX98/SeedcrackerX/releases/download/prerelease/seedcrackerX-2.16.2.jar) | [Fabric mod loader 0.14.0+](https://fabricmc.net/use/)                                                                                                                                         |
 | 26.2             | [2.16.1](https://github.com/19MisterX98/SeedcrackerX/releases/download/2.16.1/seedcrackerX-2.16.1.jar)     | [Fabric mod loader 0.14.0+](https://fabricmc.net/use/)                                                                                                                                         |
@@ -35,7 +35,7 @@
 
 Загрузите и установите [загрузчик fabric](https://fabricmc.net/use/)
  
-Загрузите последний [релиз или пре-релиз](https://github.com/19MisterX98/SeedCrackerX/releases) SeedCrackerX
+Загрузите последний [релиз или пре-релиз](https://github.com/pereirajvjvdev/PereiraSeedcracker/releases) PereiraSeedcracker
   
 Поместите .jar файл в папку с модами, либо %appdata%/.minecraft/mods/ для ванильного лаунчера, либо папка модов вашей сборки в MultiMC.
   
@@ -56,12 +56,12 @@
 
 ### Верхний мир
 
-Исследуйте мир, в то время как SeedCrackerX будет находить гробницы со спаунерами. После этого мод автоматически найдет сид.
+Исследуйте мир, в то время как PereiraSeedcracker будет находить гробницы со спаунерами. После этого мод автоматически найдет сид.
 Если сид не был найден, возможно вам потробуется другая гробница со спаунером.
 
 ### Нижний мир
 
-Исследуйте искаженный лес до тех пор как SeedCrackerX найдет большие искаженные грибы. После этого мод автоматически найдет сид.
+Исследуйте искаженный лес до тех пор как PereiraSeedcracker найдет большие искаженные грибы. После этого мод автоматически найдет сид.
 
 ### Край
 
@@ -206,7 +206,7 @@ Dyiing's
 
 - Добавьте класс, реализующий интерфейс api
 
-      package misterx.myMod.seedManagemnet.SeedCrackerEP
+      package example.seedcracker.SeedCrackerEP
       
       import kaptainwutax.seedcrackerX.api.SeedCrackerAPI;
     
@@ -224,8 +224,8 @@ Dyiing's
         "main": [...],
         "client": [...],
         "server": [...],
-        "seedcrackerx": [
-          "misterx.myMod.seedManagemnet.SeedCrackerEP"
+        "pereiraseedcracker": [
+          "example.seedcracker.SeedCrackerEP"
         ]
       },
 

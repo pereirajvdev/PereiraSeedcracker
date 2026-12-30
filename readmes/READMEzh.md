@@ -1,4 +1,4 @@
-# SeedCrackerX [![Github 所有版本](https://img.shields.io/github/downloads/19MisterX98/SeedCrackerX/total.svg)]
+# PereiraSeedcracker [![Github 所有版本](https://img.shields.io/github/downloads/pereirajvjvdev/PereiraSeedcracker/total.svg)]
 <!-- PS:请以后更新翻译的同学参照en_us.json改的地方并在同样的位置添加，让后人修改时更方便。-->
 最好看英文版,中文版可能较旧
 
@@ -15,7 +15,7 @@
 ## 安装
 下载并安装[fabric模组加载器](https://fabricmc.net/use/)
  
-下载并安装SeedCrackerX的[发布或预发布](https://github.com/19MisterX98/SeedCrackerX/releases)版
+下载并安装PereiraSeedcracker的[发布或预发布](https://github.com/pereirajvjvdev/PereiraSeedcracker/releases)版
   
 把.jar文件放在你的mods目录下, 或者是%appdata%/.minecraft/mods/文件夹, 用于官方启动器, 或者是你自己的MultiMC实例文件夹.
 
@@ -151,7 +151,7 @@ Neil的:
 
 - 添加一个实现api接口的类
 
-      package misterx.myMod.seedManagemnet.SeedCrackerEP
+      package example.seedcracker.SeedCrackerEP
       
       import kaptainwutax.seedcrackerX.api.SeedCrackerAPI;
     
@@ -169,8 +169,8 @@ Neil的:
         "main": [...],
         "client": [...],
         "server": [...],
-        "seedcrackerx": [
-          "misterx.myMod.seedManagemnet.SeedCrackerEP"
+        "pereiraseedcracker": [
+          "example.seedcracker.SeedCrackerEP"
         ]
       },
 
