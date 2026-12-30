@@ -1,6 +1,8 @@
 package kaptainwutax.seedcrackerX.finder;
 
 import kaptainwutax.seedcrackerX.config.Config;
+import kaptainwutax.seedcrackerX.SeedCracker;
+import kaptainwutax.seedcrackerX.cracker.storage.DataStorage;
 import kaptainwutax.seedcrackerX.finder.decorator.DesertWellFinder;
 import kaptainwutax.seedcrackerX.finder.decorator.DungeonFinder;
 import kaptainwutax.seedcrackerX.finder.decorator.EndGatewayFinder;
@@ -44,10 +46,12 @@ public abstract class Finder {
     protected final List<Cuboid> cuboids = new ArrayList<>();
     protected Level world;
     protected ChunkPos chunkPos;
+    protected final DataStorage dataStorage;
 
     public Finder(Level world, ChunkPos chunkPos) {
         this.world = world;
         this.chunkPos = chunkPos;
+        this.dataStorage = SeedCracker.get().getDataStorage();
     }
 
     public static List<BlockPos> buildSearchPositions(List<BlockPos> base, Predicate<BlockPos> removeIf) {
@@ -73,6 +77,7 @@ public abstract class Finder {
     public abstract List<BlockPos> findInChunk();
 
     public boolean shouldRender() {
+        if (SeedCracker.get().getDataStorage() != this.dataStorage) return false;
         DimensionType finderDim = this.world.dimensionType();
         DimensionType playerDim = mc.player.level().dimensionType();
 

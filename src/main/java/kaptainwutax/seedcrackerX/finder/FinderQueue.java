@@ -3,6 +3,7 @@ package kaptainwutax.seedcrackerX.finder;
 import com.mojang.blaze3d.vertex.PoseStack;
 import kaptainwutax.seedcrackerX.SeedCracker;
 import kaptainwutax.seedcrackerX.config.Config;
+import kaptainwutax.seedcrackerX.cracker.storage.DataStorage;
 import kaptainwutax.seedcrackerX.render.Cuboid;
 import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
@@ -28,6 +29,8 @@ public class FinderQueue {
     private final static FinderQueue INSTANCE = new FinderQueue();
     private static final Logger log = LoggerFactory.getLogger(FinderQueue.class);
     private final ExecutorService SERVICE = Executors.newFixedThreadPool(5, Thread.ofPlatform().daemon().factory());
+    private final Object pendingMonitor = new Object();
+    private int pendingTasks;
 
     private static final RenderStateDataKey<Set<Cuboid>> CUBOID_SET_KEY = RenderStateDataKey.create(() -> "SeedCrackerX cuboid set");
 
@@ -48,23 +51,45 @@ public class FinderQueue {
 
     public void onChunkData(Level world, ChunkPos chunkPos) {
         if (!Config.get().active) return;
-
-        getActiveFinderTypes().forEach(type -> {
-            SERVICE.submit(() -> {
-                try {
+        DataStorage targetStorage = SeedCracker.get().getDataStorage();
+        List<Finder.Type> finderTypes = getActiveFinderTypes();
+        synchronized (pendingMonitor) {
+            pendingTasks += finderTypes.size();
+        }
+        finderTypes.forEach(type -> SERVICE.submit(() -> {
+            try {
+                ReloadFinders.withWorldSearchContext(world, () -> SeedCracker.withDataStorageContext(targetStorage, () -> {
                     List<Finder> finders = type.finderBuilder.build(world, chunkPos);
-
                     finders.forEach(finder -> {
                         if (finder.isValidDimension(world.dimensionType())) {
                             finder.findInChunk();
                             this.finderControl.addFinder(type, finder);
                         }
                     });
-                } catch (Exception e) {
-                    e.printStackTrace();
+                }));
+            } catch (Exception e) {
+                log.error("Finder task failed for {} at {}", type, chunkPos, e);
+            } finally {
+                synchronized (pendingMonitor) {
+                    pendingTasks--;
+                    pendingMonitor.notifyAll();
                 }
-            });
-        });
+            }
+        }));
+    }
+
+    public void awaitIdle() {
+        boolean interrupted = false;
+        synchronized (pendingMonitor) {
+            while (pendingTasks > 0) {
+                try {
+                    pendingMonitor.wait();
+                } catch (InterruptedException e) {
+                    interrupted = true;
+                }
+            }
+        }
+        if (interrupted) Thread.currentThread().interrupt();
     }
 
     private void extractCuboids(LevelRenderState state, Camera camera) {

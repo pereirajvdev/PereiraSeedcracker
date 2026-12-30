@@ -2,6 +2,8 @@ package kaptainwutax.seedcrackerX.cracker.storage;
 
 import java.util.Comparator;
 import java.util.HashSet;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Iterator;
 import java.util.Set;
 import java.util.TreeSet;
@@ -46,7 +48,15 @@ public class ScheduledSet<T> implements Iterable<T> {
     }
 
     public synchronized int size() {
-        return this.baseSet.size();
+        return this.baseSet.size() + this.scheduledSet.size();
+    }
+
+    public synchronized List<T> snapshot() {
+        synchronized (this.baseSet) {
+            List<T> snapshot = new ArrayList<>(this.baseSet);
+            snapshot.addAll(this.scheduledSet);
+            return snapshot;
+        }
     }
 
 }

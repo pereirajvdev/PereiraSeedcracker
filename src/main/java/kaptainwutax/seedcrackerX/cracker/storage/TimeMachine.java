@@ -41,8 +41,8 @@ public class TimeMachine {
 
     public ExecutorService SERVICE = Executors.newFixedThreadPool(10, Thread.ofPlatform().daemon().factory());
     private final LCG inverseLCG = LCG.JAVA.combine(-2);
-    public boolean isRunning = false;
-    public boolean shouldTerminate = false;
+    public volatile boolean isRunning = false;
+    public volatile boolean shouldTerminate = false;
     public List<Integer> pillarSeeds = null;
     public Set<Long> structureSeeds = new HashSet<>();
     public Set<Long> worldSeeds = new HashSet<>();
@@ -50,6 +50,11 @@ public class TimeMachine {
 
     public TimeMachine(DataStorage dataStorage) {
         this.dataStorage = dataStorage;
+    }
+
+    public void terminate() {
+        this.shouldTerminate = true;
+        if (!this.isRunning) this.SERVICE.shutdown();
     }
 
     public void poke(Phase phase) {
@@ -328,7 +333,6 @@ public class TimeMachine {
                 Log.warn("tmachine.worldSeedSearchFinished");
                 return true;
             } else {
-                this.dataStorage.hashedSeedData = null;
                 Log.error("tmachine.noResultsRevertingToBiomes");
             }
         }
@@ -405,8 +409,7 @@ public class TimeMachine {
 
         if (!this.worldSeeds.isEmpty()) return true;
 
-        Log.error("tmachine.deleteBiomeInformation");
-        this.dataStorage.biomeSeedData.getBaseSet().clear();
+        Log.error("tmachine.noUsableBiomeCandidate");
 
         Log.warn("tmachine.randomSeedSearch");
         for (long structureSeed : this.structureSeeds) {
@@ -437,10 +440,10 @@ public class TimeMachine {
 
         if (result.size() != 1) {
             this.dataStorage.baseSeedData.dump();
-            this.dataStorage.baseSeedData.getBaseSet().removeIf(dataEntry -> !dataEntry.data.feature.getVersion().equals(Config.get().getVersion()));
             List<Feature.Data<?>> cache = new ArrayList<>();
 
             for (DataStorage.Entry<Feature.Data<?>> entry : this.dataStorage.baseSeedData) {
+                if (!entry.data.feature.getVersion().equals(Config.get().getVersion())) continue;
                 if (!(entry.data.feature instanceof Decorator) || entry.data.feature.getVersion().isOlderThan(MCVersion.v1_18)) {
                     //todo remove this when libs are updated
                     if (!(entry.data.feature instanceof PillagerOutpost)) {

@@ -13,6 +13,7 @@ public abstract class LocalPlayerMixin {
     @Inject(method = "tick", at = @At("HEAD"))
     private void tick(CallbackInfo ci) {
         SeedCracker.get().getDataStorage().tick();
+        SeedCracker.get().getWorldDataManager().tick();
     }
 
 }

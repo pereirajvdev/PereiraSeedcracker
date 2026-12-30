@@ -12,6 +12,7 @@ import com.seedfinding.mcfeature.structure.Structure;
 import com.seedfinding.mcfeature.structure.TriangularStructure;
 import com.seedfinding.mcfeature.structure.UniformStructure;
 import kaptainwutax.seedcrackerX.config.ConfigScreen;
+import kaptainwutax.seedcrackerX.config.WorldDataScreens;
 import kaptainwutax.seedcrackerX.cracker.BiomeData;
 import kaptainwutax.seedcrackerX.cracker.DataAddedEvent;
 import kaptainwutax.seedcrackerX.cracker.HashedSeedData;
@@ -26,6 +27,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 
 import java.util.Comparator;
+import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
@@ -52,10 +54,52 @@ public class DataStorage {
     public HashedSeedData hashedSeedData = null;
     public BlockUpdateQueue blockUpdateQueue = new BlockUpdateQueue();
     public boolean openGui = false;
+    public boolean openWorldDataGui = false;
     protected TimeMachine timeMachine = new TimeMachine(this);
     protected Set<Consumer<DataStorage>> scheduledData = ConcurrentHashMap.newKeySet();
     protected PillarData pillarData = null;
     protected ScheduledSet<Entry<BiomeData>> biomeSeedData = new ScheduledSet<>(null);
+    private volatile Runnable mutationListener = () -> {};
+    private volatile boolean analysisEnabled = true;
+
+    public void setMutationListener(Runnable listener) {
+        this.mutationListener = listener == null ? () -> {} : listener;
+    }
+
+    public synchronized void setAnalysisEnabled(boolean enabled) {
+        if (this.analysisEnabled == enabled) return;
+        this.analysisEnabled = enabled;
+        if (!enabled) {
+            this.scheduledData.clear();
+            this.timeMachine.terminate();
+        } else {
+            startDiscovery();
+        }
+    }
+
+    public List<Entry<Feature.Data<?>>> snapshotBaseData() {
+        return this.baseSeedData.snapshot();
+    }
+
+    public List<Entry<BiomeData>> snapshotBiomeData() {
+        return this.biomeSeedData.snapshot();
+    }
+
+    public synchronized void restoreBaseData(Feature.Data<?> data) {
+        this.baseSeedData.scheduleAdd(new Entry<>(data, DataAddedEvent.POKE_STRUCTURES));
+    }
+
+    public synchronized void restoreBiomeData(BiomeData data) {
+        this.biomeSeedData.scheduleAdd(new Entry<>(data, DataAddedEvent.POKE_BIOMES));
+    }
+
+    public synchronized void restorePillarData(PillarData data) {
+        this.pillarData = data;
+    }
+
+    public synchronized void restoreHashedSeedData(HashedSeedData data) {
+        this.hashedSeedData = data;
+    }
 
     public static double getBits(Feature<?, ?> feature, boolean decorators18) {
         if (feature instanceof UniformStructure<?> s) {
@@ -83,14 +127,20 @@ public class DataStorage {
             Minecraft.getInstance().gui.setScreen(screen);
             openGui = false;
         }
-        if (!this.timeMachine.isRunning) {
+        if (openWorldDataGui) {
+            Minecraft.getInstance().gui.setScreen(WorldDataScreens.root(Minecraft.getInstance().gui.screen()));
+            openWorldDataGui = false;
+        }
+        if (!analysisEnabled) return;
+        TimeMachine machine = this.timeMachine;
+        if (!machine.isRunning) {
             this.baseSeedData.dump();
             this.biomeSeedData.dump();
             blockUpdateQueue.tick();
 
-            this.timeMachine.isRunning = true;
+            machine.isRunning = true;
 
-            this.timeMachine.SERVICE.submit(() -> {
+            machine.SERVICE.submit(() -> {
                 try {
                     this.scheduledData.removeIf(c -> {
                         c.accept(this);
@@ -98,9 +148,10 @@ public class DataStorage {
                     });
                 } catch (Exception e) {
                     e.printStackTrace();
+                } finally {
+                    machine.isRunning = false;
+                    if (machine.shouldTerminate) machine.SERVICE.shutdown();
                 }
-
-                this.timeMachine.isRunning = false;
             });
         }
     }
@@ -111,6 +162,7 @@ public class DataStorage {
         if (isAdded && data != null) {
             this.pillarData = data;
             this.schedule(event::onDataAdded);
+            this.mutationListener.run();
         }
 
         return isAdded;
@@ -125,6 +177,7 @@ public class DataStorage {
 
         this.baseSeedData.scheduleAdd(e);
         this.schedule(event::onDataAdded);
+        this.mutationListener.run();
         return true;
     }
 
@@ -137,6 +190,7 @@ public class DataStorage {
 
         this.biomeSeedData.scheduleAdd(e);
         this.schedule(event::onDataAdded);
+        this.mutationListener.run();
         return true;
     }
 
@@ -144,6 +198,7 @@ public class DataStorage {
         if (this.hashedSeedData == null || this.hashedSeedData.getHashedSeed() != data.getHashedSeed()) {
             this.hashedSeedData = data;
             this.schedule(event::onDataAdded);
+            this.mutationListener.run();
             return true;
         }
 
@@ -151,11 +206,19 @@ public class DataStorage {
     }
 
     public void schedule(Consumer<DataStorage> consumer) {
-        this.scheduledData.add(consumer);
+        if (analysisEnabled) this.scheduledData.add(consumer);
     }
 
     public TimeMachine getTimeMachine() {
         return this.timeMachine;
+    }
+
+    public synchronized void startDiscovery() {
+        if (!analysisEnabled) return;
+        this.timeMachine.terminate();
+        this.timeMachine = new TimeMachine(this);
+        this.scheduledData.clear();
+        this.schedule(storage -> storage.getTimeMachine().poke(TimeMachine.Phase.LIFTING));
     }
 
     public double getBaseBits() {
@@ -207,7 +270,7 @@ public class DataStorage {
         this.baseSeedData = new ScheduledSet<>(SEED_DATA_COMPARATOR);
         this.biomeSeedData = new ScheduledSet<>(null);
         //this.hashedSeedData = null;
-        this.timeMachine.shouldTerminate = true;
+        this.timeMachine.terminate();
         this.timeMachine = new TimeMachine(this);
         this.blockUpdateQueue = new BlockUpdateQueue();
     }

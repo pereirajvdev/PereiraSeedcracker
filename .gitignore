@@ -28,3 +28,6 @@ logs/
 src/main/java/kaptainwutax/stronghold/
 
 credentials.properties
+
+# local Gradle user home
+.gradle-home/

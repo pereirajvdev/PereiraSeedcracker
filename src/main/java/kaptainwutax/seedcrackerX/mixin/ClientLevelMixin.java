@@ -1,7 +1,6 @@
 package kaptainwutax.seedcrackerX.mixin;
 
 import kaptainwutax.seedcrackerX.SeedCracker;
-import kaptainwutax.seedcrackerX.config.StructureSave;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.Holder;
 import net.minecraft.core.RegistryAccess;
@@ -28,7 +27,8 @@ public abstract class ClientLevelMixin extends Level {
 
     @Inject(method = "disconnect", at = @At("HEAD"))
     private void disconnect(Component reason, CallbackInfo ci) {
-        StructureSave.saveStructures(SeedCracker.get().getDataStorage().baseSeedData);
+        kaptainwutax.seedcrackerX.finder.FinderQueue.get().awaitIdle();
+        SeedCracker.get().getWorldDataManager().endSession(null);
         SeedCracker.get().reset();
     }
 

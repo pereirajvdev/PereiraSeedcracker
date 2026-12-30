@@ -18,6 +18,10 @@ public class PillarData {
         return h.equals(this.heights);
     }
 
+    public List<Integer> getHeights() {
+        return List.copyOf(this.heights);
+    }
+
     public List<Integer> getPillarHeights(int pillarSeed) {
         List<Integer> indices = new ArrayList<>();
 
